@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemajaCerdas | Informasi Remaja dari PIK-R</title>
+<meta name="description" content="RemajaCerdas: informasi kesehatan reproduksi, gizi, kesehatan mental, dan perencanaan masa depan untuk remaja, dari PIK-R.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+document.documentElement.setAttribute("data-tema",t);document.documentElement.classList.add("js");})();
+</script>
+<style>
+:root{
+  --biru:#2563eb; --biru-tua:#1e3a8a; --pink:#db2777; --pink-muda:#fce7f3; --biru-muda:#dbeafe;
+  --teks:#172036; --abu:#52607a; --putih:#fff; --bg:#fff; --kartu:#fff; --biru-t:#2563eb; --h3a:#1e3a8a; --pink-t:#db2777;
+  --grad:linear-gradient(135deg,var(--biru) 0%,#7c5ce6 50%,var(--pink) 100%);
+  --judul:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --badan:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;
+}
+html[data-tema="dark"]{color-scheme:dark;--teks:#e7ebf5;--abu:#aab5cc;--bg:#0f1424;--kartu:#1a2138;--biru-muda:#1d2c57;--pink-muda:#3b2142;--biru-t:#8fb0ff;--h3a:#9db9ff;--pink-t:#f472b6}
+html[data-tema="dark"] #umpanBalik strong.benar{color:#4ade80}
+html[data-tema="dark"] #umpanBalik strong.salah{color:#f87171}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--badan);color:var(--teks);line-height:1.65;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header + hero */
+.hero{background:var(--grad);color:var(--putih)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.logo{font-family:var(--judul);font-weight:800;font-size:1.4rem;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{text-decoration:none;font-weight:500;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:#fff}
+.tema{background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:3px 14px;font:inherit;font-weight:500;cursor:pointer}
+.tema:hover{background:rgba(255,255,255,.2)}
+.cari{width:100%;max-width:440px;padding:12px 18px;border-radius:999px;border:2px solid var(--biru-t);background:var(--kartu);color:var(--teks);font:inherit}
+.cari::placeholder{color:var(--abu)}
+.info{min-height:1.6em;margin:10px 0 18px;color:var(--abu);font-size:.95rem}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:44px 20px 72px}
+h1{font-family:var(--judul);font-weight:800;font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.08;margin-bottom:18px}
+.hero p.lead{font-size:1.1rem;max-width:34ch;margin-bottom:26px}
+.btn{display:inline-block;background:#fff;color:var(--biru-tua);font-weight:700;padding:12px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{background:#fce7f3}
+
+/* kuis */
+.kuis{background:var(--kartu);color:var(--teks);border-radius:20px;padding:26px;box-shadow:0 18px 40px rgba(23,32,54,.28)}
+.kuis h2{font-family:var(--judul);font-size:1.3rem;margin-bottom:4px}
+.kuis .sub{color:var(--abu);font-size:.9rem;margin-bottom:16px}
+#pernyataan{font-size:1.15rem;font-weight:700;min-height:4.6em}
+.pilih{display:flex;gap:12px;margin:16px 0}
+.pilih button{flex:1;padding:12px;border-radius:12px;border:2px solid;font:inherit;font-weight:700;cursor:pointer;background:var(--kartu)}
+#btnMitos{border-color:var(--pink-t);color:var(--pink-t)}
+#btnFakta{border-color:var(--biru-t);color:var(--biru-t)}
+#btnMitos:hover:not(:disabled){background:var(--pink-muda)}
+#btnFakta:hover:not(:disabled){background:var(--biru-muda)}
+.pilih button:disabled{opacity:.55;cursor:default}
+#umpanBalik{min-height:5.5em;font-size:.95rem}
+#umpanBalik strong.benar{color:#15803d}
+#umpanBalik strong.salah{color:#b91c1c}
+.kuis-bawah{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.9rem;color:var(--abu)}
+.kuis-bawah .btn{background:var(--biru);color:#fff;padding:8px 18px}
+.kuis-bawah .btn:hover{background:var(--biru-tua)}
+
+/* bagian */
+section{padding:64px 0}
+h2.judul{font-family:var(--judul);font-size:clamp(1.7rem,3.5vw,2.3rem);line-height:1.15;margin-bottom:10px}
+.intro{color:var(--abu);max-width:60ch;margin-bottom:34px}
+.baris{display:grid;grid-template-columns:260px 1fr;gap:10px 40px;padding:22px 0;border-top:2px solid var(--biru-muda)}
+.baris[hidden]{display:none}
+.baris.genap{border-top-color:var(--pink-muda)}
+.baris h3{font-family:var(--judul);font-size:1.25rem;color:var(--h3a)}
+.baris.genap h3{color:var(--pink-t)}
+.baris p{max-width:62ch}
+
+.band{background:linear-gradient(180deg,var(--biru-muda),var(--pink-muda))}
+.kegiatan{list-style:none;padding:0;display:grid;gap:14px;max-width:640px}
+.kegiatan li{background:var(--kartu);border-radius:14px;padding:16px 20px;border-left:6px solid var(--biru)}
+.kegiatan li:nth-child(even){border-left-color:var(--pink)}
+.kegiatan b{display:block}
+.kontak a{display:inline-block;margin:6px 10px 6px 0;padding:10px 20px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;text-decoration:none}
+.kontak a:hover{filter:brightness(1.1)}
+footer{background:var(--biru-tua);color:#dbe4ff;padding:26px 0;font-size:.9rem}
+
+@media (max-width:800px){
+  .hero-grid{grid-template-columns:1fr;padding-bottom:48px}
+  .baris{grid-template-columns:1fr}
+}
+</style>
+<style id="manis">
+:root{--judul:"Fredoka","Trebuchet MS",sans-serif;--badan:"Nunito","Segoe UI",Arial,sans-serif;
+--teks:#2a2552;--abu:#6b6890;--bg:#fcfaff;--kartu:#fff;--glass:rgba(255,255,255,.72);--rim:rgba(255,255,255,.95);--bayang:0 12px 32px rgba(124,92,230,.16);
+--c0:linear-gradient(145deg,#e4f0ff,#f6efff);--c1:linear-gradient(145deg,#ffe3f0,#fff2f8);--c2:linear-gradient(145deg,#efe6ff,#e6f0ff);--c3:linear-gradient(145deg,#dff7ec,#e9f2ff);
+--hero:radial-gradient(60% 80% at 12% 8%,#bfdcff 0,transparent 60%),radial-gradient(55% 70% at 92% 18%,#ffd1e8 0,transparent 60%),radial-gradient(60% 80% at 60% 105%,#e1d0ff 0,transparent 60%),#fbf8ff}
+html[data-tema="dark"]{--teks:#eceaff;--abu:#b3b0d6;--bg:#12102a;--kartu:#1d1a3d;--glass:rgba(32,29,66,.7);--rim:rgba(255,255,255,.13);--bayang:0 12px 32px rgba(0,0,0,.35);
+--c0:linear-gradient(145deg,#1d2c5c,#241f4a);--c1:linear-gradient(145deg,#3d2145,#2a1f45);--c2:linear-gradient(145deg,#2d2659,#1f2a57);--c3:linear-gradient(145deg,#173a30,#1d2a52);
+--hero:radial-gradient(60% 80% at 12% 8%,#26428f99 0,transparent 60%),radial-gradient(55% 70% at 92% 18%,#8a2d6a88 0,transparent 60%),radial-gradient(60% 80% at 60% 105%,#4b34a099 0,transparent 60%),#14112e}
+body{background:var(--bg)}
+.hero{position:relative;overflow:hidden;background:var(--hero);color:var(--teks);border-radius:0 0 48px 48px}
+.hero>header,.hero-grid{position:relative;z-index:1}
+.gelombang{display:none}
+header .wrap{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--rim);border-radius:999px;box-shadow:var(--bayang);margin-top:16px;padding:8px 24px;max-width:1040px}
+.logo{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+nav a:hover{border-color:var(--pink-t)}
+.tema{color:var(--teks);border:1px solid var(--rim);background:var(--kartu);box-shadow:0 2px 8px rgba(124,92,230,.2)}
+.tema:hover{background:var(--c1)}
+.hero-grid{padding-bottom:64px}
+h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600}
+mark.stab{background:linear-gradient(120deg,#ffd1e8,#d9c8ff);-webkit-text-fill-color:var(--teks);border-radius:.4em;padding:0 .28em;display:inline-block;transform:rotate(-2deg)}
+html[data-tema="dark"] mark.stab{background:linear-gradient(120deg,#6a2a58,#4a3a9a)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips span{background:var(--glass);border:1px solid var(--rim);border-radius:999px;padding:3px 14px;font-weight:700;font-size:.88rem;box-shadow:0 4px 12px rgba(124,92,230,.12)}
+.btn{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(124,92,230,.35);transition:transform .2s}
+.btn:hover{background:var(--grad);transform:translateY(-3px) scale(1.03)}
+.dekor{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.6;animation:melayang 12s ease-in-out infinite}
+html[data-tema="dark"] .blob{opacity:.3}
+.b1{width:340px;height:340px;background:#9ec5ff;top:-90px;left:-70px}
+.b2{width:300px;height:300px;background:#ffb3d6;top:120px;right:-60px;animation-delay:-4s}
+.b3{width:260px;height:260px;background:#cdb4ff;bottom:-90px;left:38%;animation-delay:-8s}
+.kilau{position:absolute;width:20px;height:20px;background:linear-gradient(135deg,#a58bff,#ff8fc0);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:berkilau 3s ease-in-out infinite}
+.k1{top:140px;left:7%}.k2{top:80px;left:47%;animation-delay:-1s;width:14px;height:14px}.k3{top:250px;right:9%;animation-delay:-2s;width:26px;height:26px}.k4{bottom:90px;left:30%;animation-delay:-1.5s;width:16px;height:16px}.k5{bottom:120px;right:4%;animation-delay:-.5s}
+.stiker{position:absolute;font-size:2.2rem;animation:melayang 7s ease-in-out infinite}
+.s1{top:120px;right:30%}.s2{bottom:80px;left:4%;animation-delay:-3s}.s3{bottom:70px;right:12%;animation-delay:-5s}
+@keyframes melayang{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+@keyframes berkilau{0%,100%{transform:scale(.6) rotate(0);opacity:.6}50%{transform:scale(1.2) rotate(30deg);opacity:1}}
+@keyframes muncul{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kuis{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--rim);border-radius:32px;box-shadow:0 24px 60px rgba(124,92,230,.25)}
+#btnMitos{background:linear-gradient(135deg,#ff9ccb,#d6347f);color:#fff;border-color:transparent}
+#btnFakta{background:linear-gradient(135deg,#7aa9ff,#2f5fe0);color:#fff;border-color:transparent}
+#btnMitos:hover:not(:disabled),#btnFakta:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-2px)}
+#btnMitos:hover:not(:disabled){background:linear-gradient(135deg,#ff9ccb,#d6347f)}
+#btnFakta:hover:not(:disabled){background:linear-gradient(135deg,#7aa9ff,#2f5fe0)}
+.pilih button{border-radius:999px;font-size:1.05rem;transition:transform .15s,filter .15s}
+h2.judul::after{content:" ✦";color:var(--pink-t);font-size:.7em}
+#daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.baris,.baris.genap{display:block;background:var(--c0);border:1px solid var(--rim);border-radius:28px;padding:20px 22px;box-shadow:var(--bayang);transition:transform .25s;animation:muncul .6s both}
+.baris[data-w="1"]{background:var(--c1)}.baris[data-w="2"]{background:var(--c2)}.baris[data-w="3"]{background:var(--c3)}
+.baris:hover{transform:translateY(-5px)}
+.baris h3,.baris.genap h3{color:var(--teks);font-size:1.2rem;margin-bottom:8px}
+.ikon{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;background:linear-gradient(135deg,#bcd8ff,#ffc9e2);border-radius:50%;margin-right:8px;font-size:1.2rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.baris p{font-size:.97rem}
+.kegiatan li{background:var(--kartu);border:1px solid var(--rim);border-left:6px solid #7aa9ff;border-radius:22px;box-shadow:var(--bayang)}
+.kegiatan li:nth-child(even){border-left-color:#ff8fc0}
+.kontak a{box-shadow:0 8px 20px rgba(124,92,230,.3);transition:transform .2s}
+.kontak a:hover{transform:translateY(-3px) scale(1.04)}
+.cari{border:1px solid var(--rim);background:var(--glass);box-shadow:var(--bayang)}
+footer{background:linear-gradient(120deg,#2b3a8f,#8a3fb0)}
+@media (max-width:800px){.k2,.k4,.s1{display:none}}
+.baris,.baris.genap{animation:none}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .baris.reveal.in{transition:opacity .7s,transform .25s}
+.js .baris.reveal.in:hover{transform:translateY(-5px)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:200;border-radius:0 4px 4px 0}
+.ketik{font-weight:800;font-size:1.1rem;margin:-8px 0 20px;min-height:1.7em}
+#kata{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.kursor{color:var(--pink-t);animation:kedip 1s steps(2) infinite}
+@keyframes kedip{50%{opacity:0}}
+.ganti{animation:masuk .4s ease}
+@keyframes masuk{from{opacity:0;transform:translateX(18px)}}
+.loncat{animation:loncat .5s}
+@keyframes loncat{40%{transform:scale(1.04)}}
+.goyang{animation:goyang .4s}
+@keyframes goyang{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.konfeti{position:fixed;top:-16px;width:10px;height:14px;border-radius:3px;z-index:100;pointer-events:none;animation:jatuh 3s linear forwards}
+@keyframes jatuh{to{transform:translateY(108vh) rotate(720deg)}}
+.jejak{position:fixed;pointer-events:none;z-index:99;font-size:15px;animation:pudar .8s forwards}
+@keyframes pudar{to{opacity:0;transform:translateY(18px) scale(.3) rotate(90deg)}}
+.ticker{overflow:hidden;white-space:nowrap;padding:10px 0;background:var(--grad);color:#fff;font-weight:800;transform:rotate(-1deg);margin:30px -10px 0}
+.ticker div{display:inline-block;animation:geser 30s linear infinite}
+@keyframes geser{to{transform:translateX(-50%)}}
+.statistik{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{background:var(--glass);border:1px solid var(--rim);border-radius:24px;padding:16px;text-align:center;box-shadow:var(--bayang)}
+.stat b{display:block;font-family:var(--judul);font-size:2.3rem;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.kotak{background:var(--glass);border:1px solid var(--rim);border-radius:28px;padding:24px;box-shadow:var(--bayang)}
+.kotak h3{font-family:var(--judul);font-size:1.3rem;margin-bottom:10px}
+.kotak .btn{margin-top:14px;padding:8px 20px;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff}
+#isiFakta{min-height:5.5em}
+.mood{display:flex;gap:8px;flex-wrap:wrap}
+.mood button{font-size:2rem;background:var(--kartu);border:2px solid transparent;border-radius:50%;width:58px;height:58px;cursor:pointer;transition:transform .2s}
+.mood button:hover{transform:scale(1.2) rotate(-6deg)}
+.mood button.dipilih{border-color:var(--pink-t);box-shadow:0 0 0 5px rgba(219,39,119,.18)}
+#balasMood{margin-top:14px;min-height:5em}
+.cek{list-style:none;padding:0;display:grid;gap:10px;max-width:640px;margin-bottom:18px}
+.cek li{background:var(--glass);border:1px solid var(--rim);border-radius:18px;box-shadow:var(--bayang)}
+.cek label{display:flex;gap:12px;align-items:center;padding:14px 18px;cursor:pointer;font-weight:700}
+.cek input{width:22px;height:22px;accent-color:var(--pink-t)}
+.progres{height:14px;max-width:640px;border-radius:99px;background:var(--c2);overflow:hidden}
+.progres i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .5s}
+#teksProgres{margin-top:8px;font-weight:800}
+.baris details{margin-top:12px}
+.baris summary{cursor:pointer;font-weight:800;color:var(--pink-t)}
+.baris details ul{padding-left:1.1rem;margin-top:8px;display:grid;gap:5px;font-size:.95rem}
+.baris details[open] ul{animation:masuk .4s ease}
+.naik{position:fixed;z-index:100;pointer-events:none;animation:naik 1.3s forwards}
+@keyframes naik{to{transform:translateY(-100px) scale(1.3);opacity:0}}
+#atas{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 20px rgba(124,92,230,.4);opacity:0;transform:translateY(20px);pointer-events:none;transition:.3s;z-index:150}
+#atas.tampil{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:800px){.dua{grid-template-columns:1fr}.statistik{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+
+<div class="hero">
+  <div class="dekor" aria-hidden="true">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    <span class="kilau k1"></span><span class="kilau k2"></span><span class="kilau k3"></span><span class="kilau k4"></span><span class="kilau k5"></span>
+    <span class="stiker s1">☁️</span><span class="stiker s2">🎀</span><span class="stiker s3">🌷</span>
+  </div>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#">✦ RemajaCerdas</a>
+      <nav aria-label="Menu utama">
+        <a href="#materi">Materi</a>
+        <a href="#tantangan">Tantangan</a>
+        <a href="#kegiatan">Kegiatan PIK-R</a>
+        <a href="#kontak">Kontak</a>
+        <button class="tema" id="tema" type="button" aria-pressed="false">Mode gelap</button>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Remaja cerdas tahu mana yang <mark class="stab">fakta</mark>.</h1>
+      <p class="lead">Informasi sehat dan terpercaya seputar remaja, ditulis oleh anggota PIK-R untuk teman-teman sebaya.</p>
+      <p class="ketik" aria-hidden="true">Yuk belajar tentang <span id="kata"></span><span class="kursor">|</span></p>
+      <div class="chips"><span>✨ Terpercaya</span><span>🎯 Anak muda banget</span><span>🧠 Seru dibaca</span></div>
+      <a class="btn" href="#materi">Baca materinya 👇</a>
+    </div>
+
+    <!-- Kuis Mitos atau Fakta -->
+    <div class="kuis" aria-labelledby="judulKuis">
+      <h2 id="judulKuis">🤔 Mitos atau Fakta?</h2>
+      <p class="sub" id="progres">Pertanyaan 1 dari 8</p>
+      <p id="pernyataan"></p>
+      <div class="pilih">
+        <button id="btnMitos" type="button">🙅 Mitos</button>
+        <button id="btnFakta" type="button">✅ Fakta</button>
+      </div>
+      <div id="umpanBalik" aria-live="polite"></div>
+      <div class="kuis-bawah">
+        <span>Skor: <b id="skor">0</b></span>
+        <button class="btn" id="btnLanjut" type="button" hidden>Lanjut</button>
+      </div>
+    </div>
+  </div>
+  <svg class="gelombang" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,40 L1440,80 L0,80 Z"/></svg>
+</div>
+
+<div class="ticker" aria-hidden="true"><div>✦ PUP ✦ 8 Fungsi Keluarga ✦ TRIAD KRR ✦ Life Skills ✦ Gender ✦ Kesehatan Mental ✦ Gizi ✦ Tantangan Sehat ✦ Kuis Seru ✦ PUP ✦ 8 Fungsi Keluarga ✦ TRIAD KRR ✦ Life Skills ✦ Gender ✦ Kesehatan Mental ✦ Gizi ✦ Tantangan Sehat ✦ Kuis Seru ✦ PUP ✦ 8 Fungsi Keluarga ✦ TRIAD KRR ✦ Life Skills ✦ Gender ✦ Kesehatan Mental ✦ Gizi ✦ Tantangan Sehat ✦ Kuis Seru ✦ PUP ✦ 8 Fungsi Keluarga ✦ TRIAD KRR ✦ Life Skills ✦ Gender ✦ Kesehatan Mental ✦ Gizi ✦ Tantangan Sehat ✦ Kuis Seru </div></div>
+<div class="wrap statistik">
+  <div class="stat"><b>0</b>materi seru</div><div class="stat"><b>0</b>soal kuis</div>
+  <div class="stat"><b>0</b>fakta unik</div><div class="stat"><b>0</b>tantangan sehat</div>
+</div>
+
+<main>
+<section id="materi">
+  <div class="wrap">
+    <h2 class="judul">Materi untuk remaja</h2>
+    <p class="intro">Materi mengikuti substansi Program Generasi Berencana (GenRe) dari BKKBN. Kalau ada yang bikin bingung, tanyakan ke kakak pendamping PIK-R atau tenaga kesehatan.</p>
+
+    <label for="cari" class="intro" style="display:block;margin-bottom:8px">Cari materi</label>
+    <input class="cari" id="cari" type="search" placeholder="Contoh: HIV, gizi, menikah" autocomplete="off">
+    <p class="info" id="infoCari" aria-live="polite"></p>
+
+    <div id="daftar">
+    <div class="baris">
+      <h3><span class="ikon" aria-hidden="true">🌱</span>Pendewasaan Usia Perkawinan (PUP)</h3>
+      <p>PUP adalah upaya menunda pernikahan sampai siap secara fisik, mental, pendidikan, dan ekonomi. Undang-undang menetapkan batas usia minimal menikah 19 tahun, sedangkan BKKBN menganjurkan usia ideal minimal 21 tahun untuk perempuan dan 25 tahun untuk laki-laki. Menikah terlalu muda berisiko bagi kesehatan ibu dan bayi, putus sekolah, dan kesulitan ekonomi.</p>
+      <details><summary>Baca selengkapnya</summary><ul><li>Selesaikan pendidikan dan kenali dulu cita-citamu.</li><li>Menikah terlalu muda berisiko: kehamilan berisiko, putus sekolah, dan mental serta ekonomi yang belum siap.</li><li>Tanya dirimu: sudah siapkah aku secara fisik, mental, dan ekonomi?</li></ul></details>
+    </div>
+    <div class="baris">
+      <h3><span class="ikon" aria-hidden="true">🏡</span>8 Fungsi Keluarga</h3>
+      <p>Keluarga yang kuat menjalankan delapan fungsi: agama, sosial budaya, cinta kasih, perlindungan, reproduksi, sosialisasi dan pendidikan, ekonomi, serta pembinaan lingkungan. Mengenalnya membantu remaja menyiapkan diri untuk membangun keluarga yang sehat dan sejahtera kelak.</p>
+      <details><summary>Baca selengkapnya</summary><ul><li>Agama: menanamkan iman dan nilai moral. Sosial budaya: menjaga adat dan budaya.</li><li>Cinta kasih: memberi kasih sayang. Perlindungan: memberi rasa aman. Reproduksi: melanjutkan keturunan secara sehat.</li><li>Sosialisasi dan pendidikan: tempat belajar pertama. Ekonomi: memenuhi kebutuhan. Pembinaan lingkungan: peduli sekitar.</li></ul></details>
+    </div>
+    <div class="baris">
+      <h3><span class="ikon" aria-hidden="true">🌸</span>TRIAD KRR: seksualitas</h3>
+      <p>TRIAD KRR adalah tiga risiko kesehatan reproduksi remaja. Yang pertama seksualitas: memahami perubahan tubuh saat pubertas, menjaga kebersihan diri, membangun hubungan pertemanan dan pacaran yang sehat, serta tahu risiko seks pranikah seperti kehamilan tidak direncanakan dan infeksi menular seksual.</p>
+      <details><summary>Baca selengkapnya</summary><ul><li>Pubertas itu normal, termasuk jerawat, perubahan suara, dan menstruasi atau mimpi basah.</li><li>Pacaran sehat artinya saling menghormati, tanpa paksaan, dan kamu berhak berkata tidak.</li><li>Cari informasi dari sumber tepercaya seperti petugas kesehatan, konselor, atau kakak pendamping PIK-R.</li></ul></details>
+    </div>
+    <div class="baris">
+      <h3><span class="ikon" aria-hidden="true">🎗️</span>TRIAD KRR: HIV dan AIDS</h3>
+      <p>HIV menular lewat darah, hubungan seksual berisiko, dan dari ibu ke bayi. HIV tidak menular lewat pelukan, bersalaman, atau berbagi alat makan. Hindari jarum suntik bergantian dan perilaku berisiko, dan jangan menjauhi atau mengucilkan orang dengan HIV.</p>
+      <details><summary>Baca selengkapnya</summary><ul><li>Tes HIV bisa dilakukan di layanan kesehatan seperti puskesmas.</li><li>Dengan pengobatan ARV yang teratur, orang dengan HIV bisa hidup sehat dan produktif.</li><li>Stigma melukai. Dukung, jangan jauhi.</li></ul></details>
+    </div>
+    <div class="baris">
+      <h3><span class="ikon" aria-hidden="true">🚭</span>TRIAD KRR: NAPZA</h3>
+      <p>NAPZA (narkotika, psikotropika, dan zat adiktif lain) termasuk rokok, vape, dan alkohol. Zat ini merusak otak yang masih berkembang dan bisa menimbulkan kecanduan. Pilih lingkungan pergaulan yang positif dan berlatih menolak ajakan dengan tegas.</p>
+      <details><summary>Baca selengkapnya</summary><ul><li>Dampaknya: kecanduan, sulit konsentrasi, mood berantakan, dan masalah di sekolah atau keluarga.</li><li>Cara menolak: bilang tidak dengan tegas, alihkan topik, atau pergi dari situ.</li><li>Kalau butuh bantuan, hubungi konselor, puskesmas, atau layanan rehabilitasi.</li></ul></details>
+    </div>
+    <div class="baris">
+      <h3><span class="ikon" aria-hidden="true">🎯</span>Keterampilan hidup (life skills)</h3>
+      <p>Keterampilan hidup membantu remaja menghadapi tantangan sehari-hari: berkomunikasi dengan baik, mengambil keputusan, berpikir kritis, mengelola emosi, percaya diri, dan menolak tekanan teman sebaya.</p>
+      <details><summary>Baca selengkapnya</summary><ul><li>Komunikasi asertif: menyampaikan pendapat dengan sopan tapi jelas.</li><li>Mengambil keputusan: timbang untung ruginya sebelum memilih.</li><li>Mengelola stres dan berempati pada orang lain.</li></ul></details>
+    </div>
+    <div class="baris">
+      <h3><span class="ikon" aria-hidden="true">🤝</span>Gender</h3>
+      <p>Laki-laki dan perempuan punya hak yang sama untuk belajar, berpendapat, dan meraih cita-cita. Hormati perbedaan, jangan membatasi seseorang karena jenis kelaminnya, dan lawan perundungan serta kekerasan.</p>
+      <details><summary>Baca selengkapnya</summary><ul><li>Pilih hobi, jurusan, dan cita-cita sesuai minat, bukan karena stereotip.</li><li>Hormati teman apa adanya dan jangan merundung.</li><li>Alami atau lihat kekerasan atau bullying? Laporkan ke guru atau orang dewasa tepercaya.</li></ul></details>
+    </div>
+    <div class="baris">
+      <h3><span class="ikon" aria-hidden="true">💙</span>Kesehatan mental</h3>
+      <p>Merasa sedih, cemas, atau tertekan itu manusiawi, dan meminta bantuan bukan tanda lemah. Ceritakan ke orang yang kamu percaya seperti orang tua, guru, atau konselor sebaya PIK-R. Jika terasa berat dan berlangsung lama, temui tenaga profesional.</p>
+      <details><summary>Baca selengkapnya</summary><ul><li>Tanda perlu bantuan: sedih atau cemas berkepanjangan, sulit tidur, menarik diri, dan semangat belajar turun.</li><li>Rutin tidur, bergerak, dan bercerita adalah langkah kecil yang membantu.</li><li>Kalau kamu atau temanmu terpikir menyakiti diri sendiri, segera hubungi orang dewasa tepercaya atau layanan kesehatan terdekat.</li></ul></details>
+    </div>
+    <div class="baris">
+      <h3><span class="ikon" aria-hidden="true">🥗</span>Gizi dan pencegahan stunting</h3>
+      <p>Remaja putri yang sehat dan tidak anemia kelak lebih siap menjadi ibu yang sehat, sehingga membantu mencegah stunting pada anak. Biasakan sarapan, makan sayur, buah, dan protein, serta minum tablet tambah darah sesuai anjuran.</p>
+      <details><summary>Baca selengkapnya</summary><ul><li>Isi piringmu dengan sayur dan buah, ditambah karbohidrat dan lauk berprotein.</li><li>Minum tablet tambah darah sesuai anjuran petugas kesehatan untuk mencegah anemia.</li><li>Kurangi minuman manis dan makanan ultra olahan.</li></ul></details>
+    </div>
+    </div>
+    <p class="intro" style="margin-top:22px;margin-bottom:0;font-size:.9rem">Rujukan: Program Generasi Berencana (GenRe) dan Pedoman Pengelolaan PIK-R/M, BKKBN. Isi ringkasan ini ditulis ulang untuk edukasi umum.</p>
+  </div>
+</section>
+
+<section id="seru">
+  <div class="wrap">
+    <h2 class="judul">Seru-seruan dulu</h2>
+    <div class="dua">
+      <div class="kotak">
+        <h3>💡 Tahukah kamu?</h3>
+        <p id="isiFakta"></p>
+        <button class="btn" id="btnFaktaLain" type="button">Fakta lain ✨</button>
+      </div>
+      <div class="kotak">
+        <h3>Hari ini perasaanmu gimana?</h3>
+        <div class="mood" role="group" aria-label="Pilih perasaanmu">
+          <button type="button" data-m="senang" aria-label="Senang">😄</button><button type="button" data-m="tenang" aria-label="Tenang">😌</button>
+          <button type="button" data-m="capek" aria-label="Capek">😴</button><button type="button" data-m="cemas" aria-label="Cemas">😟</button>
+          <button type="button" data-m="sedih" aria-label="Sedih">😢</button>
+        </div>
+        <p id="balasMood" aria-live="polite">Pilih emoji yang paling mewakili perasaanmu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tantangan">
+  <div class="wrap">
+    <h2 class="judul">Tantangan sehat hari ini</h2>
+    <p class="intro">Centang yang sudah kamu lakukan. Progresnya tersimpan di perangkatmu dan mulai dari nol lagi setiap hari.</p>
+    <ul class="cek">
+      <li><label><input type="checkbox" id="c1"> 😴 Tidur cukup tadi malam</label></li>
+      <li><label><input type="checkbox" id="c2"> 🥣 Sarapan bergizi</label></li>
+      <li><label><input type="checkbox" id="c3"> 💧 Minum air putih yang cukup</label></li>
+      <li><label><input type="checkbox" id="c4"> 🏃 Bergerak aktif: jalan, olahraga, atau menari</label></li>
+      <li><label><input type="checkbox" id="c5"> 💬 Menyemangati satu teman</label></li>
+    </ul>
+    <div class="progres"><i id="isiProgres"></i></div>
+    <p id="teksProgres" aria-live="polite">0 dari 5 selesai</p>
+  </div>
+</section>
+
+<section id="kegiatan" class="band">
+  <div class="wrap">
+    <h2 class="judul">Kegiatan PIK-R</h2>
+    <p class="intro">Contoh agenda. Ganti dengan kegiatan PIK-R yang sebenarnya.</p>
+    <ul class="kegiatan">
+      <li><b>📣 Sosialisasi bahaya narkoba</b>Isi tanggal, tempat, dan ringkasan kegiatan di sini.</li>
+      <li><b>🥗 Penyuluhan gizi remaja</b>Isi tanggal, tempat, dan ringkasan kegiatan di sini.</li>
+      <li><b>💬 Konseling teman sebaya</b>Isi jadwal dan cara mendaftar di sini.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="kontak" class="kontak">
+  <div class="wrap">
+    <h2 class="judul">Hubungi kami</h2>
+    <p class="intro">Punya pertanyaan atau ingin bergabung dengan PIK-R? Hubungi kami lewat:</p>
+    <!-- Ganti tanda # dengan link asli -->
+    <a href="#">📸 Instagram</a>
+    <a href="#">💬 WhatsApp</a>
+    <a href="#">✉️ Email</a>
+  </div>
+</section>
+</main>
+
+<button id="atas" type="button" aria-label="Kembali ke atas">↑</button>
+<footer>
+  <div class="wrap">💙💖 RemajaCerdas, dibuat oleh Farra Wahiddah, Teknik Informatika, Universitas Karimun.</div>
+</footer>
+
+<script>
+const soal = [
+  {t:"Semua remaja mengalami pubertas di usia yang persis sama.", j:false,
+   p:"Mitos. Usia mulai pubertas berbeda-beda pada setiap orang dan itu normal."},
+  {t:"Menurut BKKBN, usia ideal menikah minimal 21 tahun untuk perempuan dan 25 tahun untuk laki-laki.", j:true,
+   p:"Fakta. Batas minimal menurut undang-undang memang 19 tahun, tetapi BKKBN menganjurkan usia yang lebih matang agar siap secara fisik, mental, dan ekonomi."},
+  {t:"HIV bisa menular lewat berpelukan atau makan bersama.", j:false,
+   p:"Mitos. HIV tidak menular lewat pelukan, bersalaman, atau berbagi alat makan, jadi jangan mengucilkan teman yang hidup dengan HIV."},
+  {t:"Mencoba narkoba sekali dua kali pasti aman dan tidak bikin kecanduan.", j:false,
+   p:"Mitos. Zat adiktif bisa menimbulkan ketergantungan sejak percobaan awal, apalagi pada remaja."},
+  {t:"Laki-laki dan perempuan sama-sama berhak punya cita-cita tinggi dan pendidikan setinggi mungkin.", j:true,
+   p:"Fakta. Kesetaraan gender berarti semua orang punya kesempatan yang sama untuk berkembang."},
+  {t:"Berani menolak ajakan yang berisiko adalah bagian dari keterampilan hidup.", j:true,
+   p:"Fakta. Kemampuan berkata “tidak” dengan tegas melindungi diri dari tekanan teman sebaya."},
+  {t:"Merasa cemas atau sedih berkepanjangan tandanya lemah, jadi tidak perlu cerita ke siapa pun.", j:false,
+   p:"Mitos. Bercerita dan meminta bantuan adalah langkah yang berani dan sehat."},
+  {t:"Sarapan dan makan bergizi membantu remaja lebih fokus belajar.", j:true,
+   p:"Fakta. Asupan gizi yang baik menunjang energi dan daya konsentrasi."},
+  {t:"Tablet tambah darah membantu remaja putri mencegah anemia.", j:true,
+   p:"Fakta. Minumlah sesuai anjuran petugas kesehatan."},
+  {t:"Pacaran yang sehat berarti harus selalu menuruti semua keinginan pasangan.", j:false,
+   p:"Mitos. Hubungan sehat itu saling menghormati, dan kamu berhak berkata tidak."},
+  {t:"Remaja putri yang sehat dan bergizi ikut membantu mencegah stunting di generasi berikutnya.", j:true,
+   p:"Fakta. Ibu yang sehat dan tidak anemia membantu anak tumbuh optimal."},
+  {t:"Orang dengan HIV tidak mungkin hidup sehat sama sekali.", j:false,
+   p:"Mitos. Dengan pengobatan ARV yang teratur, mereka bisa hidup sehat dan produktif."}
+];
+function acak(a){ for(let k = a.length - 1; k > 0; k--){ const j = Math.floor(Math.random()*(k+1)); [a[k], a[j]] = [a[j], a[k]]; } }
+acak(soal);
+let i = 0, skor = 0;
+const $ = id => document.getElementById(id);
+
+function tampil(){
+  const pp = $("pernyataan"); pp.classList.remove("ganti"); void pp.offsetWidth; pp.classList.add("ganti");
+  $("pernyataan").textContent = soal[i].t;
+  $("progres").textContent = "Pertanyaan " + (i+1) + " dari " + soal.length;
+  $("umpanBalik").innerHTML = "";
+  $("btnMitos").disabled = $("btnFakta").disabled = false;
+  $("btnLanjut").hidden = true;
+}
+function jawab(pilihan){
+  const benar = pilihan === soal[i].j;
+  if(benar) skor++;
+  $("skor").textContent = skor;
+  $("umpanBalik").innerHTML = '<strong class="' + (benar ? "benar" : "salah") + '">' +
+    (benar ? "🎉 Tepat!" : "😅 Belum tepat.") + "</strong> " + soal[i].p;
+  $("btnMitos").disabled = $("btnFakta").disabled = true;
+  $("btnLanjut").hidden = false;
+  animKuis(benar ? "loncat" : "goyang");
+  $("btnLanjut").textContent = (i === soal.length - 1) ? "Lihat hasil" : "Lanjut";
+}
+function lanjut(){
+  if(i < soal.length - 1){ i++; tampil(); return; }
+  if($("btnLanjut").textContent === "Main lagi"){ acak(soal); i = 0; skor = 0; $("skor").textContent = 0; tampil(); return; }
+  $("pernyataan").textContent = "Skor akhirmu " + skor + " dari " + soal.length + ".";
+  $("progres").textContent = "Kuis selesai";
+  $("umpanBalik").textContent = skor >= 10 ? "🏆 Duta Remaja! Kamu hebat, bagikan ke temanmu." : skor >= 7 ? "🌟 Remaja Cerdas! Sedikit lagi jadi Duta Remaja." : "🌱 Remaja Pemula. Baca materinya, lalu coba lagi!";
+  $("btnLanjut").textContent = "Main lagi";
+  if(skor >= 7) konfeti();
+}
+$("btnMitos").onclick = () => jawab(false);
+$("btnFakta").onclick = () => jawab(true);
+$("btnLanjut").onclick = lanjut;
+tampil();
+
+/* Mode gelap */
+const tombolTema = $("tema");
+function labelTema(){
+  const gelap = document.documentElement.getAttribute("data-tema") === "dark";
+  tombolTema.textContent = gelap ? "Mode terang" : "Mode gelap";
+  tombolTema.setAttribute("aria-pressed", gelap);
+}
+tombolTema.onclick = () => {
+  const baru = document.documentElement.getAttribute("data-tema") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-tema", baru);
+  try{ localStorage.setItem("tema", baru); }catch(e){}
+  labelTema();
+};
+labelTema();
+
+/* Pencarian materi */
+const kolomCari = $("cari"), daftar = [...document.querySelectorAll("#daftar .baris")], info = $("infoCari");
+function saring(){
+  const teks = kolomCari.value.trim(), k = teks.toLowerCase();
+  let n = 0;
+  daftar.forEach(b => {
+    const cocok = !k || b.textContent.toLowerCase().includes(k);
+    b.hidden = !cocok;
+    b.classList.remove("genap");
+    if(cocok){ if(n % 2) b.classList.add("genap"); b.dataset.w = n % 4; n++; }
+  });
+  info.textContent = !k ? "" : (n === 0 ? "Materi “" + teks + "” tidak ditemukan. Coba kata kunci lain." : n + " materi ditemukan.");
+}
+kolomCari.addEventListener("input", saring);
+saring();
+
+/* Animasi */
+const kurangGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function animKuis(k){ const e = document.querySelector(".kuis"); e.classList.remove("loncat","goyang"); void e.offsetWidth; e.classList.add(k); }
+function konfeti(){
+  if(kurangGerak) return;
+  const w = ["#7aa9ff","#ff8fc0","#fde047","#b99cff","#6ee7b7"];
+  for(let n = 0; n < 50; n++){
+    const e = document.createElement("i"); e.className = "konfeti";
+    e.style.left = Math.random()*100 + "vw"; e.style.background = w[n % w.length];
+    e.style.animationDelay = Math.random()*.6 + "s"; e.style.animationDuration = 2 + Math.random()*1.5 + "s";
+    document.body.appendChild(e); setTimeout(() => e.remove(), 4500);
+  }
+}
+/* muncul saat di-scroll */
+const rev = document.querySelectorAll("h2.judul,.intro,.baris,.kegiatan li,.kontak a,.cari,.kotak,.cek li,.stat");
+rev.forEach(e => e.classList.add("reveal"));
+if(kurangGerak || !("IntersectionObserver" in window)){ rev.forEach(e => e.classList.add("in")); }
+else {
+  const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.15});
+  rev.forEach(e => io.observe(e));
+}
+/* teks mengetik */
+const kataKata = ["pendewasaan usia perkawinan","bahaya narkoba","kesehatan mental","gizi dan stunting","keterampilan hidup","kesetaraan gender"];
+const elKata = $("kata"); let ki = 0, ci = 0, hapus = false;
+function ketik(){
+  const k = kataKata[ki]; ci += hapus ? -1 : 1; elKata.textContent = k.slice(0, ci);
+  let jeda = hapus ? 40 : 90;
+  if(!hapus && ci === k.length){ hapus = true; jeda = 1400; }
+  else if(hapus && ci === 0){ hapus = false; ki = (ki + 1) % kataKata.length; jeda = 350; }
+  setTimeout(ketik, jeda);
+}
+if(kurangGerak){ elKata.textContent = kataKata[0]; } else { ketik(); }
+/* jejak kilau di kursor */
+if(!kurangGerak && matchMedia("(pointer:fine)").matches){
+  let t = 0;
+  document.addEventListener("mousemove", e => {
+    const n = Date.now(); if(n - t < 70) return; t = n;
+    const j = document.createElement("i"); j.className = "jejak"; j.textContent = "✦";
+    j.style.left = e.clientX + "px"; j.style.top = e.clientY + "px";
+    j.style.color = ["#7aa9ff","#ff8fc0","#b99cff"][Math.floor(Math.random()*3)];
+    document.body.appendChild(j); setTimeout(() => j.remove(), 800);
+  });
+}
+/* garis progres scroll */
+const bar = $("bar");
+addEventListener("scroll", () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%"; }, {passive:true});
+
+/* Fakta acak */
+const fakta = [
+  "Otak remaja terus berkembang sampai awal usia 20-an, jadi kebiasaan baik sekarang berpengaruh besar.",
+  "Remaja butuh sekitar 8 sampai 10 jam tidur setiap malam.",
+  "Tablet tambah darah membantu remaja putri mencegah anemia.",
+  "Remaja putri yang sehat dan bergizi membantu mencegah stunting pada anaknya kelak.",
+  "HIV tidak menular lewat pelukan, bersalaman, atau berbagi alat makan.",
+  "Menurut undang-undang, batas minimal usia menikah di Indonesia adalah 19 tahun.",
+  "Berkata “tidak” itu keterampilan yang bisa dilatih, seperti otot.",
+  "Bercerita ke orang yang dipercaya bisa meringankan beban pikiran.",
+  "PIK-R dikelola dari, oleh, dan untuk remaja."
+];
+let fi = -1;
+function faktaBaru(){
+  let n; do{ n = Math.floor(Math.random()*fakta.length); }while(n === fi);
+  fi = n; const p = $("isiFakta"); p.classList.remove("ganti"); void p.offsetWidth; p.classList.add("ganti"); p.textContent = fakta[n];
+}
+$("btnFaktaLain").onclick = faktaBaru; faktaBaru();
+
+/* Mood */
+const balas = {
+  senang:"Yeay! Simpan energi positifmu dan bagikan ke teman yang lagi butuh semangat 💛",
+  tenang:"Mantap, tenang itu bagus. Tarik napas dalam dan nikmati harimu 🌿",
+  capek:"Capek itu wajar. Istirahat sebentar, minum air putih, dan tidur cukup malam ini 🌙",
+  cemas:"Cemas itu manusiawi. Tarik napas pelan 4 hitungan, hembuskan 4 hitungan, lalu ceritakan ke orang yang kamu percaya 💙",
+  sedih:"Nggak apa-apa merasa sedih, kamu nggak sendirian. Coba cerita ke teman, keluarga, atau konselor. Kalau berlangsung lama, temui tenaga profesional 🤗"
+};
+document.querySelectorAll(".mood button").forEach(b => {
+  b.onclick = e => {
+    document.querySelectorAll(".mood button").forEach(x => x.classList.remove("dipilih"));
+    b.classList.add("dipilih"); $("balasMood").textContent = balas[b.dataset.m];
+    if(!kurangGerak) for(let n = 0; n < 5; n++){
+      const h = document.createElement("i"); h.className = "naik"; h.textContent = "💖";
+      h.style.left = (e.clientX + (Math.random()*60 - 30)) + "px"; h.style.top = e.clientY + "px"; h.style.animationDelay = n*.1 + "s";
+      document.body.appendChild(h); setTimeout(() => h.remove(), 1800);
+    }
+  };
+});
+
+/* Tantangan harian */
+const hariIni = new Date().toLocaleDateString("en-CA");
+let simpan = {};
+try{ const d = JSON.parse(localStorage.getItem("tantangan") || "{}"); if(d.hari === hariIni) simpan = d.cek || {}; }catch(e){}
+const kotakCek = [...document.querySelectorAll(".cek input")];
+function hitung(){
+  const n = kotakCek.filter(c => c.checked).length;
+  $("isiProgres").style.width = n / kotakCek.length * 100 + "%";
+  $("teksProgres").textContent = n === kotakCek.length ? "🎉 Keren! Semua tantangan hari ini selesai." : n + " dari " + kotakCek.length + " selesai";
+  return n;
+}
+kotakCek.forEach(c => {
+  c.checked = !!simpan[c.id];
+  c.onchange = () => {
+    const o = {}; kotakCek.forEach(x => o[x.id] = x.checked);
+    try{ localStorage.setItem("tantangan", JSON.stringify({hari:hariIni, cek:o})); }catch(e){}
+    if(hitung() === kotakCek.length) konfeti();
+  };
+});
+hitung();
+
+/* Angka berjalan */
+const target = [daftar.length, soal.length, fakta.length, kotakCek.length];
+document.querySelectorAll(".stat b").forEach((el, k) => {
+  const mulai = () => {
+    if(kurangGerak){ el.textContent = target[k]; return; }
+    const t0 = performance.now();
+    (function f(t){ const r = Math.min((t - t0)/1200, 1); el.textContent = Math.round(target[k]*r); if(r < 1) requestAnimationFrame(f); })(t0);
+  };
+  if("IntersectionObserver" in window){
+    const o = new IntersectionObserver(es => { if(es[0].isIntersecting){ mulai(); o.disconnect(); } }); o.observe(el);
+  } else { el.textContent = target[k]; }
+});
+
+/* Tombol ke atas */
+const tAtas = $("atas");
+tAtas.onclick = () => scrollTo({top:0, behavior:"smooth"});
+addEventListener("scroll", () => tAtas.classList.toggle("tampil", scrollY > 500), {passive:true});
+</script>
+</body>
+</html>
